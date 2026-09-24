@@ -28,7 +28,7 @@ define('NO_DEBUG_DISPLAY', true);
 // @codingStandardsIgnoreLine
 require_once(__DIR__ . '/../../../config.php');
 
-if ($_SERVER['REQUEST_METHOD'] != 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
 } else {
     // Handles callbacks done by Airtel Africa.

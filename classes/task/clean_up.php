@@ -45,6 +45,7 @@ class clean_up extends \core\task\scheduled_task {
      */
     public function execute(): void {
         global $DB;
-        $DB->delete_records_select('paygw_airtelafrica', 'timecompleted IS NULL', []);
+        $cutoff = time() - 4 * HOURSECS;
+        $DB->delete_records_select('paygw_airtelafrica', 'timecompleted IS NULL AND timecreated < :cutoff', ['cutoff' => $cutoff]);
     }
 }

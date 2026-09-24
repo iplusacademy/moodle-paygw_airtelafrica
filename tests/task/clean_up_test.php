@@ -50,7 +50,7 @@ final class clean_up_test extends \advanced_testcase {
         $data->userid = 1;
         $data->transactionid = 1;
         $data->moneyid = 1;
-        $data->timecreated = time();
+        $data->timecreated = time() - 999999;
 
         $DB->insert_record('paygw_airtelafrica', $data);
         $cnt = $DB->count_records('paygw_airtelafrica', []);
