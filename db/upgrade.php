@@ -49,5 +49,16 @@ function xmldb_paygw_airtelafrica_upgrade($oldversion): bool {
         upgrade_plugin_savepoint(true, 2023062800, 'paygw', 'airtelafrica');
     }
 
+    if ($oldversion < 2026092800) {
+        $table = new xmldb_table('paygw_airtelafrica');
+        $key = new xmldb_key('paymentid', XMLDB_KEY_FOREIGN_UNIQUE, ['paymentid'], 'payments', ['id']);
+        $dbman->drop_key($table, $key);
+        $key = new xmldb_key('paymentid', XMLDB_KEY_FOREIGN, ['paymentid'], 'payments', ['id']);
+        $dbman->add_key($table, $key);
+
+        // Plugin savepoint reached.
+        upgrade_plugin_savepoint(true, 2026092800, 'paygw', 'airtelafrica');
+    }
+
     return true;
 }

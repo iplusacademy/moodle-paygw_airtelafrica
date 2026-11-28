@@ -24,6 +24,7 @@
  */
 
 namespace paygw_airtelafrica\event;
+
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**

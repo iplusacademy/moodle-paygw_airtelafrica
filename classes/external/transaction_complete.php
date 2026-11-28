@@ -32,6 +32,7 @@ use context_user;
 use core_payment\helper;
 use core_external\{external_api, external_function_parameters, external_value, external_single_structure};
 use paygw_airtelafrica\airtel_helper;
+
 /**
  * This class completes a payment with the Airtel Africa payment gateway.
  *

@@ -29,6 +29,6 @@ $plugin->component = 'paygw_airtelafrica';
 $plugin->dependencies = ['enrol_fee' => ANY_VERSION];
 $plugin->maturity = MATURITY_STABLE;
 $plugin->release = 'v5.2.2';
-$plugin->version = 2026070400;
+$plugin->version = 2026092800;
 $plugin->requires = 2025100600;
 $plugin->supported = [501, 502];
